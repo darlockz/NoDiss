@@ -1,0 +1,44 @@
+#!/bin/sh
+# Arranca llama-server con lo que 'nodiss setup' dejó en /etc/nodiss/llm.env.
+set -eu
+DIR=/opt/nodiss/llama
+BIN="$DIR/llama-server"
+[ -x "$BIN" ] || { echo "falta $BIN: ejecuta /usr/lib/nodiss/fetch-llama.sh" >&2; exit 1; }
+[ -r "${NODISS_MODEL:?NODISS_MODEL sin definir}" ] || { echo "no existe $NODISS_MODEL: ejecuta 'sudo nodiss setup'" >&2; exit 1; }
+export LD_LIBRARY_PATH="$DIR${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+# - Solo escucha en 127.0.0.1.
+# - --jinja usa la plantilla de chat del GGUF (necesaria para tool calling).
+# - Thinking apagado: en los Qwen3.5 pequeños las llamadas a herramientas
+#   salen más fiables y rápidas así (ver docs/INVESTIGACION-MODELO.md).
+# - Caché KV en q8_0: ~la mitad de VRAM por token de contexto.
+# - --cache-ram: llama-server guarda conversaciones pasadas en RAM del sistema,
+#   por defecto hasta 8 GB. NoDiss mantiene el prompt idéntico entre peticiones,
+#   así que con 1 GB basta y no se le quita media memoria a un equipo de 16 GB.
+# - NODISS_ROUTER=1: modo router. Sirve todos los modelos de la carpeta de NODISS_MODEL
+#   por su nombre de archivo (sin .gguf) y mantiene uno cargado; cambia al que pida
+#   cada petición (1-2 s). Lo usa el reparto «modelo normal / modelo para programar»
+#   (llm.model y llm.code_model en nodiss.toml). Ver docs/INFORME-2026-11-13.md.
+# - /etc/nodiss/models.ini: ajustes por modelo para el router (p. ej. un MoE grande con los
+#   expertos en la RAM: n-cpu-moe). Ver docs/NODO-MEMORIA.md.
+if [ "${NODISS_ROUTER:-0}" = 1 ]; then
+  PRESET=/etc/nodiss/models.ini
+  [ -r "$PRESET" ] && set -- --models-preset "$PRESET"
+  # shellcheck disable=SC2086
+  exec "$BIN" "$@" \
+    --models-dir "$(dirname "$NODISS_MODEL")" --models-max 1 -c "${NODISS_CTX:-16384}" -ngl "${NODISS_NGL:-99}" \
+    --host 127.0.0.1 --port "${NODISS_PORT:-8642}" \
+    --jinja --parallel 1 --flash-attn on \
+    --cache-type-k q8_0 --cache-type-v q8_0 \
+    --chat-template-kwargs '{"enable_thinking":false}' \
+    --cache-ram "${NODISS_CACHE_RAM:-1024}" \
+    --no-webui ${NODISS_EXTRA:-}
+fi
+# shellcheck disable=SC2086
+exec "$BIN" \
+  -m "$NODISS_MODEL" -c "${NODISS_CTX:-16384}" -ngl "${NODISS_NGL:-99}" \
+  --host 127.0.0.1 --port "${NODISS_PORT:-8642}" --alias nodiss \
+  --jinja --parallel 1 --flash-attn on \
+  --cache-type-k q8_0 --cache-type-v q8_0 \
+  --chat-template-kwargs '{"enable_thinking":false}' \
+  --cache-ram "${NODISS_CACHE_RAM:-1024}" \
+  --no-webui ${NODISS_EXTRA:-}

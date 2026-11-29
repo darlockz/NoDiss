@@ -1,0 +1,3 @@
+#!/bin/sh
+# Lanzador de NoDiss. El código vive en /usr/lib/nodiss.
+PYTHONPATH=/usr/lib/nodiss${PYTHONPATH:+:$PYTHONPATH} exec python3 -m nodiss "$@"

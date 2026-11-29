@@ -1,0 +1,6 @@
+[KDE]
+LookAndFeelPackage=org.nodiss.desktop
+SingleClick=false
+
+[General]
+AccentColor=11,122,90

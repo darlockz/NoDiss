@@ -1,0 +1,10 @@
+#!/bin/sh
+# Se ejecuta sobre el contenido de la ISO antes de empaquetarla.
+# El menú de arranque se quedaba esperando ENTER para siempre: 5 s y arranca solo.
+set -e
+[ -f isolinux/isolinux.cfg ] && sed -i 's/^timeout 0$/timeout 50/' isolinux/isolinux.cfg
+[ -f boot/grub/config.cfg ] && printf '\nset timeout=5\n' >> boot/grub/config.cfg
+for f in isolinux/menu.cfg boot/grub/theme.cfg isolinux/stdmenu.cfg; do
+  [ -f "$f" ] && sed -i 's/Debian GNU\/Linux/NoDiss OS/g' "$f" || true
+done
+exit 0

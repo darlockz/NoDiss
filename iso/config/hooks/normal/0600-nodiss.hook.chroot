@@ -1,0 +1,17 @@
+#!/bin/sh
+# Se ejecuta dentro del sistema mientras se construye la imagen.
+set -e
+sh /usr/share/nodiss/post-install.sh
+rm -f /usr/share/nodiss/post-install.sh
+sed -i 's/^# *es_CR.UTF-8/es_CR.UTF-8/; s/^# *en_US.UTF-8/en_US.UTF-8/' /etc/locale.gen
+locale-gen
+update-locale LANG=es_CR.UTF-8
+
+# El instalador usa la marca de NoDiss (iso/branding, la copia build.sh). Su
+# bootloaderEntryName sigue siendo «Debian»: es la carpeta EFI del arranque seguro.
+[ -d /etc/calamares/branding/nodiss ] && [ -f /etc/calamares/settings.conf ] &&
+    sed -i -E 's/^branding: *.*/branding: nodiss/' /etc/calamares/settings.conf
+for D in /usr/share/applications/calamares-install-debian.desktop /usr/share/applications/install-debian.desktop; do
+    [ -f "$D" ] || continue
+    sed -i -E 's/^(Name(\[[^]]*\])?=).*/\1Instalar NoDiss OS/' "$D"
+done

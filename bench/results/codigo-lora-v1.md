@@ -1,0 +1,76 @@
+# Banco de NoDiss · 20261114-195110
+
+Modo auto, temperatura 0.6, duración total 1194.7 s.
+
+43 tareas × 2 repeticiones por variante
+
+| Variante | Aciertos | s/tarea (media) | s/tarea (mediana) | Llamadas al modelo/tarea | Generación tok/s | Prompt tok/s | Tokens generados/tarea | Llamadas inválidas | Recuperadas de texto |
+|---|---|---|---|---|---|---|---|---|---|
+| es | 78/86 (91 %) | 13.87 | 5.58 | 6.91 | 105.8 | 2801 | 1362 | 0 | 0 | 193 |
+
+### Por categoría (aciertos)
+
+| Categoría | es |
+|---|---|
+| escribir | 97 % |
+| arreglar | 100 % |
+| codigo-dificil | 82 % |
+
+### Por tarea (aciertos / repeticiones)
+
+| Tarea | es |
+|---|---|
+| py-fizzbuzz | 2/2 |
+| py-primos | 2/2 |
+| py-contar-palabras | 2/2 |
+| py-totales-csv | 2/2 |
+| py-json-a-csv | 2/2 |
+| py-clase-pila | 2/2 |
+| py-argumentos | 2/2 |
+| py-validar-email | 2/2 |
+| py-top-ips | 1/2 |
+| py-dias | 2/2 |
+| sh-copia | 2/2 |
+| sh-cuenta | 2/2 |
+| html-pagina | 2/2 |
+| c-suma | 2/2 |
+| systemd-unidad | 2/2 |
+| py-arreglar-media | 2/2 |
+| py-arreglar-error | 2/2 |
+| py-arreglar-logica | 2/2 |
+| py-pasar-pruebas | 2/2 |
+| sh-arreglar | 2/2 |
+| py-anadir-funcion | 2/2 |
+| py-renombrar | 2/2 |
+| py-dos-turnos | 2/2 |
+| py-ejecutar | 2/2 |
+| archivo-largo | 2/2 |
+| grande-arreglar | 2/2 |
+| grande-ampliar | 2/2 |
+| depurar-ejecutando | 2/2 |
+| varios-archivos | 1/2 |
+| desde-pruebas | 0/2 |
+| app-tareas | 2/2 |
+| algoritmo-cambio | 2/2 |
+| dos-bugs | 2/2 |
+| sh-organiza | 2/2 |
+| csv-medias | 2/2 |
+| regex-fechas | 1/2 |
+| clase-agenda | 1/2 |
+| recursion-aplanar | 2/2 |
+| pruebas-fallan | 2/2 |
+| sqlite-top | 2/2 |
+| c-no-compila | 2/2 |
+| escribir-pruebas | 2/2 |
+| parser-duracion | 0/2 |
+
+### Fallos
+
+- **py-top-ips** [es] esperaba 192.168.1.20, 10.0.0.77, 10.0.0.5; salió ['10.0.0.5'] . Llamadas: read_file({"path": "/home/nodiss/nodiss-bench-r8yj9f25/acceso.log"}), write_file({"path": "/home/nodiss/nodiss-bench-r8yj9f25/top_ips.py", "content": "#!/usr/bin/env pytho), run_code({"command": "python3 top_ips.py", "cwd": "/home/nodiss/nodiss-bench-r8yj9f25"}), run_code({"command": "python3 top_ips.py", "cwd": "/home/nodiss/nodiss-bench-r8yj9f25"}), run_code({"command": "python3 top_ips.py", "cwd": "/home/nodiss/nodiss-bench-r8yj9f25"}), run_code({"command": "python3 top_ips.py", "cwd": "/home/nodiss/nodiss-bench-r8yj9f25"}). Respuesta: «He creado el archivo `top_ips.py` que lee `acceso.log` y extrae las 3 direcciones IP con más peticiones.  Sin embargo, la ejecución del script (`python3 top_ips.py`) ha fallado al intentar imprimir el»
+- **desde-pruebas** [es] pruebas: FAILED (failures=2). Llamadas: read_file({"path": "/home/nodiss/nodiss-bench-8jrofgi4/test_texto.py"}), write_file({"path": "/home/nodiss/nodiss-bench-8jrofgi4/texto.py", "content": "def capitalizar_titulo), run_code({"command": "python3 -m unittest test_texto", "cwd": "/home/nodiss/nodiss-bench-8jrofgi4"}), edit_file({"path": "/home/nodiss/nodiss-bench-8jrofgi4/texto.py", "old_text": "def capitalizar_titul), run_code({"command": "python3 -m unittest test_texto", "cwd": "/home/nodiss/nodiss-bench-8jrofgi4"}), edit_file({"path": "/home/nodiss/nodiss-bench-8jrofgi4/texto.py", "old_text": "def capitalizar_titul), run_code({"command": "python3 -m unittest test_texto", "cwd": "/home/nodiss/nodiss-bench-8jrofgi4"}), run_code({"command": "python3 -c \"from texto import capitalizar_titulo; print(capitalizar_titulo('), edit_file({"path": "/home/nodiss/nodiss-bench-8jrofgi4/texto.py", "old_text": "def capitalizar_titul). Respuesta: «Ya está así. El problema es que "de" y "los" se están convirtiendo a "De" y "Los", pero las pruebas esperan "de" y "los".  Déjame pensar... ¿Qué pasa si el texto original ya tiene algunas letras mayús»
+- **parser-duracion** [es] la prueba oculta falló: ValueError: El texto debe contener solo dígitos, espacios y las unidades h, m o s.. Llamadas: write_file({"path": "/home/nodiss/nodiss-bench-fkb5o9oj/duracion.py", "content": "[54 líneas; ya está), run_code({"command": "python3 -c \"\nfrom duracion import a_segundos\n\n# Pruebas básicas\nprint('P), edit_file({"path": "/home/nodiss/nodiss-bench-fkb5o9oj/duracion.py", "old_text": "[53 líneas; ya est), run_code({"command": "python3 -c \"\nfrom duracion import a_segundos\n\n# Pruebas básicas\nprint('P), edit_file({"path": "/home/nodiss/nodiss-bench-fkb5o9oj/duracion.py", "old_text": "[68 líneas; ya est), read_file({"path": "/home/nodiss/nodiss-bench-fkb5o9oj/duracion.py"}), edit_file({"path": "/home/nodiss/nodiss-bench-fkb5o9oj/duracion.py", "old_text": "[22 líneas; ya est), run_code({"command": "python3 -c \"\nfrom duracion import a_segundos\n\n# Pruebas básicas\nprint('P), edit_file({"path": "/home/nodiss/nodiss-bench-fkb5o9oj/duracion.py", "old_text": "        else:\n   ), run_code({"command": "python3 -c \"\nfrom duracion import a_segundos\n\n# Pruebas básicas\nprint('P), read_file({"path": "/home/nodiss/nodiss-bench-fkb5o9oj/duracion.py"}), write_file({"path": "/home/nodiss/nodiss-bench-fkb5o9oj/duracion.py", "content": "[56 líneas; ya está), run_code({"command": "python3 -c \"\nfrom duracion import a_segundos\n\n# Pruebas básicas\nprint('P), edit_file({"path": "/home/nodiss/nodiss-bench-fkb5o9oj/duracion.py", "old_text": "[55 líneas; ya est), run_code({"command": "python3 -c \"\nfrom duracion import a_segundos\n\n# Pruebas básicas\nprint('P), write_file({"path": "/home/nodiss/nodiss-bench-fkb5o9oj/duracion.py", "content": "def a_segundos(text), run_code({"command": "python3 -c \"\nfrom duracion import a_segundos\n\n# Pruebas básicas\nprint('P), edit_file({"path": "/home/nodiss/nodiss-bench-fkb5o9oj/duracion.py", "old_text": "    # Usar una exp), run_code({"command": "python3 -c \"\nfrom duracion import a_segundos\n\n# Pruebas básicas\nprint('P), read_file({"path": "/home/nodiss/nodiss-bench-fkb5o9oj/duracion.py"}), edit_file({"path": "/home/nodiss/nodiss-bench-fkb5o9oj/duracion.py", "old_text": "def a_segundos(tex), run_code({"command": "python3 -c \"\nfrom duracion import a_segundos\n\n# Pruebas básicas\nprint('P), edit_file({"path": "/home/nodiss/nodiss-bench-fkb5o9oj/duracion.py", "old_text": "def a_segundos(tex), run_code({"command": "python3 -c \"\nfrom duracion import a_segundos\n\n# Pruebas básicas\nprint('P), edit_file({"path": "/home/nodiss/nodiss-bench-fkb5o9oj/duracion.py", "old_text": "    # Validar que ). Respuesta: «He creado el archivo `duracion.py` con una función `a_segundos()` que intenta convertir duraciones a segundos. Tras múltiples pruebas y ajustes, la función actualmente **rechaza** casi todos los casos»
+- **varios-archivos** [es] la prueba oculta falló: AssertionError: 46.0. Llamadas: read_file({"path": "/home/nodiss/nodiss-bench-1sjj0adl/carrito.py"}), read_file({"path": "/home/nodiss/nodiss-bench-1sjj0adl"}), read_file({"path": "/home/nodiss/nodiss-bench-1sjj0adl/main.py"}), read_file({"path": "/home/nodiss/nodiss-bench-1sjj0adl/tienda"}), read_file({"path": "/home/nodiss/nodiss-bench-1sjj0adl/tienda/carrito.py"}), read_file({"path": "/home/nodiss/nodiss-bench-1sjj0adl/tienda/modelos.py"}), edit_file({"path": "/home/nodiss/nodiss-bench-1sjj0adl/tienda/carrito.py", "old_text": "from tienda.), write_file({"path": "/home/nodiss/nodiss-bench-1sjj0adl/pruebas_carrito.py", "content": "from tienda.), run_code({"command": "python3 pruebas_carrito.py", "cwd": "/home/nodiss/nodiss-bench-1sjj0adl"}), run_code({"command": "python3 -c \"from tienda.carrito import Carrito; from tienda.modelos import P), edit_file({"path": "/home/nodiss/nodiss-bench-1sjj0adl/tienda/carrito.py", "old_text": "    def apli), run_code({"command": "python3 pruebas_carrito.py", "cwd": "/home/nodiss/nodiss-bench-1sjj0adl"}). Respuesta: «Todos los casos de prueba han pasado. He añadido el método `aplicar_cupon(codigo)` a la clase `Carrito` que:  - Devuelve `True` solo cuando el código es `"DESC10"`, el cupón no se ha aplicado aún y ha»
+- **desde-pruebas** [es] pruebas: FAILED (failures=1). Llamadas: read_file({"path": "/home/nodiss/nodiss-bench-4xp1u_aa/test_texto.py"}), write_file({"path": "/home/nodiss/nodiss-bench-4xp1u_aa/texto.py", "content": "def capitalizar_titulo), run_code({"command": "python3 -m unittest", "cwd": "/home/nodiss/nodiss-bench-4xp1u_aa"}), edit_file({"path": "/home/nodiss/nodiss-bench-4xp1u_aa/texto.py", "old_text": "def capitalizar_titul), run_code({"command": "python3 -m unittest", "cwd": "/home/nodiss/nodiss-bench-4xp1u_aa"}), edit_file({"path": "/home/nodiss/nodiss-bench-4xp1u_aa/texto.py", "old_text": "def capitalizar_titul), run_code({"command": "python3 -c \"texto = 'Dábale arroz a la zorra el abad'; texto_limpio = texto.), run_code({"command": "python3 -c \"texto = 'Dábale arroz a la zorra el abad'; texto_limpio = texto.), run_code({"command": "python3 -c \"texto = 'Dábale arroz a la zorra el abad'; texto_limpio = texto.), run_code({"command": "python3 -c \"texto = 'Dábale arroz a la zorra el abad'; texto_limpio = texto.), run_code({"command": "python3 -c \"texto = 'Dábale arroz a la zorra el abad'; texto_limpio = texto.), run_code({"command": "python3 -c \"texto = 'Dábale arroz a la zorra el abad'; texto_limpio = texto.), run_code({"command": "python3 -c \"texto = 'Dábale arroz a la zorra el abad'; texto_limpio = texto.), run_code({"command": "python3 -c \"texto = 'Dábale arroz a la zorra el abad'; texto_limpio = texto.), run_code({"command": "python3 -c \"texto = 'Dábale arroz a la zorra el abad'; texto_limpio = texto.), run_code({"command": "python3 -c \"texto = 'Dábale arroz a la zorra el abad'; texto_limpio = texto.), run_code({"command": "python3 -c \"texto = 'Dábale arroz a la zorra el abad'; texto_limpio = texto.), run_code({"command": "python3 -c \"\ntexto = 'Dábale arroz a la zorra el abad'\ntexto_limpio = text), run_code({"command": "python3 -c \"\ntexto = 'Dábale arroz a la zorra el abad'\ntexto_limpio = text), edit_file({"path": "/home/nodiss/nodiss-bench-4xp1u_aa/texto.py", "old_text": "def es_palindromo(tex), run_code({"command": "python3 -m unittest", "cwd": "/home/nodiss/nodiss-bench-4xp1u_aa"}), run_code({"command": "python3 -c \"\ntexto = 'el señor de los anillos'\npalabras = texto.split()\nr), run_code({"command": "python3 -c \"\ndef capitalizar_titulo(texto):\n    palabras = texto.split()\n), run_code({"command": "python3 -c \"\npalabra = 'de'\nprint('palabra:', palabra)\nprint('palabra[0]:), run_code({"command": "python3 -c \"\ntexto = 'el señor de los anillos'\npalabras = texto.split()\np). Respuesta: «He creado el módulo `texto.py` con las tres funciones (`capitalizar_titulo`, `es_palindromo`, `contar_caracteres`) para que las pruebas pasen.  **Logrado:** - `es_palindromo("Dábale arroz a la zorra e»
+- **regex-fechas** [es] salida.txt: 'Reunión el 2026-11-03 y entrega el 2027-01-15.\nTeléfono 600/11/22 no es fecha.\nNació el 1990-2-1.\n' . Llamadas: write_file({"path": "/home/nodiss/nodiss-bench-xji24d5z/fechas.py", "content": "#!/usr/bin/env python), run_code({"command": "python3 fechas.py /tmp/entrada.txt /tmp/salida.txt", "cwd": "/home/nodiss/nod), write_file({"path": "/tmp/entrada.txt", "content": "Fecha: 14/11/2026\nOtra fecha: 1/1/2025\nDD/MM/AA), run_code({"command": "python3 fechas.py /tmp/entrada.txt /tmp/salida.txt", "cwd": "/home/nodiss/nod), read_file({"path": "/home/nodiss/nodiss-bench-xji24d5z/fechas.py"}), run_code({"command": "python3 -c \"import sys; print(sys.argv)\"", "cwd": "/home/nodiss/nodiss-benc), run_code({"command": "python3 fechas.py /tmp/entrada.txt /tmp/salida.txt", "cwd": "/home/nodiss/nod), run_command({"command": "ls -la /tmp/entrada.txt"}), write_file({"path": "/home/nodiss/nodiss-bench-xji24d5z/entrada.txt", "content": "Fecha: 14/11/2026\n), run_code({"command": "python3 fechas.py entrada.txt salida.txt", "cwd": "/home/nodiss/nodiss-bench-), read_file({"path": "/home/nodiss/nodiss-bench-xji24d5z/salida.txt"}). Respuesta: «El script funciona correctamente:  - `14/11/2026` → `2026-11-14` - `1/1/2025` → `2025-1-1` - `31/12/2024` → `2024-12-31` - `25/01/2025` → `2025-01-25` - `30/06/2024` → `2024-06-30`  El texto normal "H»
+- **clase-agenda** [es] la prueba oculta falló: AssertionError. Llamadas: write_file({"path": "/home/nodiss/nodiss-bench-k53iftb5/agenda.py", "content": "import json\nimport o), run_code({"command": "python3 -c \"\nfrom agenda import Agenda\n\n# Prueba anadir\na = Agenda()\na.). Respuesta: «He creado el archivo `/home/nodiss/nodiss-bench-k53iftb5/agenda.py` con la clase `Agenda` que incluye:  - `anadir(nombre, telefono)`: Agrega un contacto y devuelve `True` si se añadió correctamente. -»
+- **parser-duracion** [es] la prueba oculta falló: ValueError: Texto no válido: '1h30m'. Llamadas: write_file({"path": "/home/nodiss/nodiss-bench-lp1ju965/duracion.py", "content": "import re\n\n\ndef ), run_code({"command": "python3 duracion.py", "cwd": "/home/nodiss/nodiss-bench-lp1ju965"}), edit_file({"path": "/home/nodiss/nodiss-bench-lp1ju965/duracion.py", "old_text": "    if not matches), run_code({"command": "python3 duracion.py", "cwd": "/home/nodiss/nodiss-bench-lp1ju965"}), edit_file({"path": "/home/nodiss/nodiss-bench-lp1ju965/duracion.py", "old_text": "    # Expresión re), edit_file({"path": "/home/nodiss/nodiss-bench-lp1ju965/duracion.py", "old_text": "    # Verificar qu), read_file({"path": "/home/nodiss/nodiss-bench-lp1ju965/duracion.py"}), write_file({"path": "/home/nodiss/nodiss-bench-lp1ju965/duracion.py", "content": "import re\n\n\ndef ), run_code({"command": "python3 duracion.py", "cwd": "/home/nodiss/nodiss-bench-lp1ju965"}), edit_file({"path": "/home/nodiss/nodiss-bench-lp1ju965/duracion.py", "old_text": "    # Expresión re), run_code({"command": "python3 duracion.py", "cwd": "/home/nodiss/nodiss-bench-lp1ju965"}), edit_file({"path": "/home/nodiss/nodiss-bench-lp1ju965/duracion.py", "old_text": "    # Pruebas de e), edit_file({"path": "/home/nodiss/nodiss-bench-lp1ju965/duracion.py", "old_text": "    # Pruebas de e), run_code({"command": "python3 duracion.py", "cwd": "/home/nodiss/nodiss-bench-lp1ju965"}), read_file({"path": "/home/nodiss/nodiss-bench-lp1ju965/duracion.py"}), run_command({"command": "python3 -c \"import re; texto='1h30'; pattern=r'(\\d+)\\s*([hms])'; matches=r), edit_file({"path": "/home/nodiss/nodiss-bench-lp1ju965/duracion.py", "old_text": "    # Verificar qu), run_code({"command": "python3 duracion.py", "cwd": "/home/nodiss/nodiss-bench-lp1ju965"}), edit_file({"path": "/home/nodiss/nodiss-bench-lp1ju965/duracion.py", "old_text": "    # Verificar qu), edit_file({"path": "/home/nodiss/nodiss-bench-lp1ju965/duracion.py", "old_text": "    # Verificar qu), run_code({"command": "python3 duracion.py", "cwd": "/home/nodiss/nodiss-bench-lp1ju965"}), run_command({"command": "python3 -c \"import re; texto='1h30m'; texto_numerico=re.sub(r'[hms]', '', te), edit_file({"path": "/home/nodiss/nodiss-bench-lp1ju965/duracion.py", "old_text": "    # Verificar qu), write_file({"path": "/home/nodiss/nodiss-bench-lp1ju965/duracion.py", "content": "import re\n\n\ndef ), run_code({"command": "python3 duracion.py", "cwd": "/home/nodiss/nodiss-bench-lp1ju965"}). Respuesta: «He creado el archivo `duracion.py` con la función `a_segundos()`, pero durante las pruebas he encontrado que la lógica de validación actual rechaza formatos como "1h30m" porque la verificación de que »

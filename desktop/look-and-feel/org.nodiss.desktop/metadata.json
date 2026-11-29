@@ -1,0 +1,11 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Id": "org.nodiss.desktop",
+        "Name": "NoDiss",
+        "Description": "Escritorio minimalista con barra inferior, menú de inicio y bandeja",
+        "License": "GPL-2.0-or-later",
+        "Version": "0.1"
+    },
+    "X-Plasma-APIVersion": "2"
+}

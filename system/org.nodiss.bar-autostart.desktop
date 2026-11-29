@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=NoDiss (inicio)
+GenericName=AI assistant
+GenericName[es]=Asistente del equipo
+Comment[es]=Pídele al equipo lo que necesites
+Exec=nodiss bar --hidden
+Icon=nodiss
+Categories=Utility;System;
+Keywords=ia;asistente;ai;assistant;buscar;
+StartupNotify=false
+SingleMainWindow=true
+X-KDE-autostart-phase=2

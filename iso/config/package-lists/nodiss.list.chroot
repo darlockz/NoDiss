@@ -1,0 +1,73 @@
+# --- Sistema en vivo e instalador gráfico ---
+live-boot
+live-config
+live-config-systemd
+# Sin user-setup y sudo, live-config no crea el usuario del sistema en vivo y la
+# pantalla de acceso no deja entrar (visto al probar la ISO en una máquina virtual).
+user-setup
+sudo
+calamares
+calamares-settings-debian
+# --- Escritorio: KDE Plasma 6 mínimo ---
+kde-plasma-desktop
+sddm
+plasma-nm
+plasma-pa
+kscreen
+powerdevil
+bluedevil
+kde-spectacle
+dolphin
+konsole
+kate
+ark
+okular
+gwenview
+firefox-esr
+firefox-esr-l10n-es-es
+# --- Idioma ---
+locales
+task-spanish
+task-spanish-kde-desktop
+# --- Lo que usa NoDiss ---
+python3
+python3-pyqt6
+curl
+ca-certificates
+pkexec
+polkitd
+libnotify-bin
+xdg-utils
+pciutils
+brightnessctl
+pipewire-pulse
+wireplumber
+network-manager
+libgtk-3-bin
+libgomp1
+bubblewrap
+libvulkan1
+mesa-vulkan-drivers
+vulkan-tools
+# --- Herramientas que el modelo usa al programar (16-11: «python» a secas 21 veces y
+# pytest 35 veces en el banco, sin estar instalados) ---
+python-is-python3
+python3-pytest
+python3-yaml
+python3-requests
+tree
+sqlite3
+xxd
+shellcheck
+# --- Voz y búsqueda en documentos ---
+pipewire-bin
+alsa-utils
+python3-venv
+poppler-utils
+# --- Hardware ---
+firmware-linux
+firmware-misc-nonfree
+firmware-iwlwifi
+firmware-realtek
+linux-headers-amd64
+dkms

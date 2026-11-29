@@ -1,0 +1,172 @@
+#!/usr/bin/python3 -I
+"""nodiss-root — único punto por el que NoDiss hace cosas como root.
+
+Se ejecuta con pkexec (polkit decide si pide contraseña). Acepta una lista
+cerrada de acciones con argumentos validados: nunca un comando libre.
+
+  apt-update | apt-upgrade | apt-install PKG... | apt-remove PKG...
+  systemctl start|stop|restart|enable|disable UNIDAD
+
+Solo desde una terminal con sudo (no vía pkexec, así el agente no puede):
+  set-max-mode ask|auto|autopilot
+  enable-root-shell | disable-root-shell   (permite la acción: shell 'COMANDO')
+  enable-autopilot USUARIO | disable-autopilot USUARIO
+"""
+import os
+import re
+import subprocess
+import sys
+import syslog
+
+PKG = re.compile(r"^[a-z0-9][a-z0-9+.:-]{0,80}$")
+UNIT = re.compile(r"^[A-Za-z0-9@_.:\\-]{1,120}$")
+USER = re.compile(r"^[a-z_][a-z0-9_-]{0,31}$")
+PROTECTED_PKG = re.compile(
+    r"^(apt|dpkg|libc6|systemd.*|init|base-files|bash|coreutils|sudo|polkitd|pkexec|"
+    r"linux-image.*|grub.*|sddm|plasma-desktop|plasma-workspace|kwin.*|python3(\.\d+)?|"
+    r"network-manager|dbus.*|login|passwd|util-linux|mount|e2fsprogs|initramfs-tools|"
+    r"firmware-.*|libpam.*|udev)$")
+PROTECTED_UNIT = re.compile(r"^(dbus|systemd-|polkit|user@|getty@|sddm|display-manager)", re.I)
+ENV = {"PATH": "/usr/sbin:/usr/bin:/sbin:/bin", "DEBIAN_FRONTEND": "noninteractive",
+       "LC_ALL": "C.UTF-8", "NEEDRESTART_MODE": "a"}
+APT = ["apt-get", "-y", "-o", "Dpkg::Options::=--force-confdef",
+       "-o", "Dpkg::Options::=--force-confold"]
+POLICY = "/etc/nodiss/policy.toml"
+RULE_SRC = "/usr/share/nodiss/49-nodiss-autopilot.rules"
+RULE_DST = "/etc/polkit-1/rules.d/49-nodiss-autopilot.rules"
+
+
+def die(msg, code=2):
+    print(f"nodiss-root: {msg}", file=sys.stderr)
+    sys.exit(code)
+
+
+def run(argv):
+    syslog.syslog(syslog.LOG_NOTICE, "nodiss-root uid=%s: %s" % (
+        os.environ.get("PKEXEC_UID", os.environ.get("SUDO_UID", "?")), " ".join(argv)))
+    return subprocess.run(argv, env=ENV, stdin=subprocess.DEVNULL).returncode
+
+
+def admin_only():
+    if "PKEXEC_UID" in os.environ or not sys.stdin.isatty():
+        die("esta acción solo se puede ejecutar a mano: sudo /usr/lib/nodiss/nodiss-root ...", 3)
+
+
+def write_policy(**updates):
+    """Actualiza claves de policy.toml conservando las demás."""
+    import tomllib
+    try:
+        with open(POLICY, "rb") as f:
+            data = tomllib.load(f)
+    except (OSError, ValueError):
+        data = {}
+    data.update(updates)
+    os.makedirs("/etc/nodiss", exist_ok=True)
+    with open(POLICY, "w") as f:
+        f.write("# Política de NoDiss. Solo root puede cambiarla.\n")
+        for k, v in sorted(data.items()):
+            if isinstance(v, bool):
+                f.write(f"{k} = {'true' if v else 'false'}\n")
+            elif isinstance(v, str) and '"' not in v:
+                f.write(f'{k} = "{v}"\n')
+    os.chmod(POLICY, 0o644)
+
+
+def policy_flag(name):
+    import tomllib
+    try:
+        with open(POLICY, "rb") as f:
+            return tomllib.load(f).get(name)
+    except (OSError, ValueError):
+        return None
+
+
+def set_max_mode(mode):
+    if mode not in ("ask", "auto", "autopilot"):
+        die("modo no válido")
+    write_policy(max_mode=mode)
+    print(f"Modo máximo: {mode}")
+
+
+def root_shell(cmd):
+    """Comando libre como root. Solo si el administrador lo habilitó, y nunca
+    lo que la política marca como bloqueado (BIOS/firmware, discos crudos,
+    borrados masivos, la propia política de NoDiss)."""
+    if policy_flag("allow_root_shell") is not True:
+        die("acceso root general desactivado. Para activarlo: "
+            "sudo /usr/lib/nodiss/nodiss-root enable-root-shell", 3)
+    sys.path.insert(0, "/usr/lib/nodiss")
+    from nodiss import policy
+    risk, why = policy.classify_command(cmd, cwd="/")
+    if risk >= policy.Risk.BLOCKED:
+        die(f"bloqueado: {why}", 4)
+    syslog.syslog(syslog.LOG_NOTICE, "nodiss-root shell uid=%s [%s]: %s" % (
+        os.environ.get("PKEXEC_UID", "?"), risk.label, cmd[:500]))
+    env = dict(ENV, HOME="/root", PAGER="cat", SYSTEMD_PAGER="", TERM="dumb")
+    return subprocess.run(["bash", "-c", cmd], env=env, cwd="/",
+                          stdin=subprocess.DEVNULL).returncode
+
+
+def main(argv):
+    if os.geteuid() != 0:
+        die("hay que ejecutarlo como root (pkexec o sudo)")
+    if not argv:
+        die(__doc__, 2)
+    action, args = argv[0], argv[1:]
+    if action == "apt-update":
+        return run(["apt-get", "update"])
+    if action == "apt-upgrade":
+        return run(APT + ["upgrade"])
+    if action in ("apt-install", "apt-remove"):
+        if not args or len(args) > 20 or not all(PKG.match(a) for a in args):
+            die("lista de paquetes no válida")
+        if action == "apt-remove":
+            bad = [a for a in args if PROTECTED_PKG.match(a.split(":")[0])]
+            if bad:
+                die(f"paquete esencial, no se desinstala: {bad[0]}", 4)
+            return run(APT + ["remove", "--"] + args)
+        return run(APT + ["install", "--no-install-recommends", "--"] + args)
+    if action == "systemctl":
+        if len(args) != 2 or args[0] not in ("start", "stop", "restart", "enable", "disable") \
+                or not UNIT.match(args[1]):
+            die("uso: systemctl start|stop|restart|enable|disable UNIDAD")
+        if args[0] in ("stop", "disable") and PROTECTED_UNIT.match(args[1]):
+            die(f"servicio esencial, no se detiene: {args[1]}", 4)
+        return run(["systemctl", args[0], "--", args[1]])
+    if action == "shell":
+        if len(args) != 1 or not args[0].strip():
+            die("uso: shell 'COMANDO'")
+        return root_shell(args[0])
+    if action in ("enable-root-shell", "disable-root-shell"):
+        admin_only()
+        write_policy(allow_root_shell=(action == "enable-root-shell"))
+        print("Acceso root general: " +
+              ("ACTIVADO" if action == "enable-root-shell" else "desactivado"))
+        return 0
+    if action == "set-max-mode":
+        admin_only()
+        set_max_mode(args[0] if args else "")
+        return 0
+    if action in ("enable-autopilot", "disable-autopilot"):
+        admin_only()
+        if len(args) != 1 or not USER.match(args[0]):
+            die("indica el usuario")
+        if action == "enable-autopilot":
+            subprocess.run(["groupadd", "-f", "--system", "nodiss-autopilot"], env=ENV)
+            subprocess.run(["usermod", "-aG", "nodiss-autopilot", args[0]], env=ENV, check=True)
+            with open(RULE_SRC) as src, open(RULE_DST, "w") as dst:
+                dst.write(src.read())
+            set_max_mode("autopilot")
+            print("Piloto automático habilitado. Cierra sesión y vuelve a entrar; luego "
+                  "elige el modo en la barra de NoDiss.")
+        else:
+            subprocess.run(["gpasswd", "-d", args[0], "nodiss-autopilot"], env=ENV)
+            if os.path.exists(RULE_DST):
+                os.remove(RULE_DST)
+            set_max_mode("auto")
+        return 0
+    die(f"acción desconocida: {action}")
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

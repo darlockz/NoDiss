@@ -1,0 +1,8 @@
+// Solo se instala con: sudo /usr/lib/nodiss/nodiss-root enable-autopilot USUARIO
+// Deja que los miembros de nodiss-autopilot usen nodiss-root sin contraseña.
+// nodiss-root sigue aceptando únicamente su lista cerrada de acciones.
+polkit.addRule(function (action, subject) {
+    if (action.id == "org.nodiss.root" && subject.isInGroup("nodiss-autopilot")) {
+        return polkit.Result.YES;
+    }
+});

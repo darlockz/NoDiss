@@ -1,0 +1,3 @@
+# KDE 6 sigue leyendo kded5rc. Sin el Centro de bienvenida de KDE (habla de Debian).
+[Module-kded_plasma-welcome]
+autoload=false

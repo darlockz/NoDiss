@@ -1,0 +1,17 @@
+#!/bin/sh
+# Configuración de live-build para NoDiss OS (Debian 13 "trixie" + KDE Plasma 6).
+set -e
+lb config noauto \
+  --distribution trixie \
+  --architectures amd64 \
+  --archive-areas "main contrib non-free non-free-firmware" \
+  --binary-images iso-hybrid \
+  --debian-installer none \
+  --apt-recommends true \
+  --memtest none \
+  --iso-application "NoDiss OS" \
+  --iso-publisher "NoDiss OS" \
+  --iso-volume "NODISS_OS" \
+  --image-name "nodiss-os" \
+  --bootappend-live "boot=live components quiet splash locales=es_CR.UTF-8 keyboard-layouts=latam timezone=America/Costa_Rica" \
+  "${@}"

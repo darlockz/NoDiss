@@ -1,0 +1,19 @@
+# Configuración de NoDiss para todo el equipo. Cada persona puede ajustar la
+# suya en ~/.config/nodiss/config.toml (mismas claves).
+
+mode = "auto"              # ask | auto | autopilot (limitado por policy.toml)
+
+[llm]
+base_url = "http://127.0.0.1:8642/v1"
+context = 16384            # debe coincidir con NODISS_CTX en /etc/nodiss/llm.env
+temperature = 0.6
+enable_thinking = false
+
+[cloud]                    # opcional: modelo externo compatible con OpenAI
+enabled = false            # si lo activas, lo que NoDiss lee sale de tu equipo
+base_url = "https://api.deepseek.com/v1"
+model = "deepseek-chat"
+api_key_env = "NODISS_CLOUD_API_KEY"
+
+[autopilot]
+max_risk = "modify"        # safe | modify | elevated: tope sin nadie delante

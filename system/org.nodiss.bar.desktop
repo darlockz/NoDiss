@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=NoDiss
+GenericName=AI assistant
+GenericName[es]=Asistente del equipo
+Comment[es]=Pídele al equipo lo que necesites
+Exec=nodiss bar
+Icon=nodiss
+Categories=Utility;System;
+Keywords=ia;asistente;ai;assistant;buscar;
+StartupNotify=false
+SingleMainWindow=true

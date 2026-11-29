@@ -1,0 +1,36 @@
+[Unit]
+Description=NoDiss - modelo de lenguaje local (llama.cpp)
+After=network.target
+ConditionPathExists=/etc/nodiss/llm.env
+# Si falla 5 veces en 2 minutos, se rinde en vez de reintentar cada 5 s para
+# siempre (el 14-11-2026 llenó la consola con el disco caído).
+StartLimitIntervalSec=120
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=nodiss-llm
+Group=nodiss-llm
+SupplementaryGroups=video render
+EnvironmentFile=/etc/nodiss/llm.env
+Environment=HOME=/var/lib/nodiss XDG_CACHE_HOME=/var/lib/nodiss/.cache
+ExecStart=/usr/lib/nodiss/nodiss-llm-start
+Restart=on-failure
+RestartSec=5
+TimeoutStartSec=300
+
+# El modelo no necesita internet ni tus archivos: se lo quitamos.
+IPAddressDeny=any
+IPAddressAllow=localhost
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/var/lib/nodiss
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+
+[Install]
+WantedBy=multi-user.target

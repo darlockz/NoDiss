@@ -1,0 +1,10 @@
+[Unit]
+Description=NoDiss — revisión automática periódica
+
+[Timer]
+OnStartupSec=10min
+OnUnitActiveSec=6h
+RandomizedDelaySec=5min
+
+[Install]
+WantedBy=timers.target

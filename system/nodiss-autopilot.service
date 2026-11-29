@@ -1,0 +1,9 @@
+[Unit]
+Description=NoDiss — revisión automática del equipo
+After=graphical-session.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/nodiss autopilot run
+Nice=10
+TimeoutStartSec=900

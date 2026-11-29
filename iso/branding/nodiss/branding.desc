@@ -1,0 +1,41 @@
+# Marca de NoDiss OS para Calamares (la copia iso/build.sh; las imágenes salen de make.py).
+---
+componentName:  nodiss
+
+welcomeStyleCalamares:   true
+welcomeExpandingLogo:   true
+windowExpanding:    normal
+windowSize: 800px,580px
+windowPlacement: center
+
+strings:
+    productName:         NoDiss OS
+    shortProductName:    NoDiss
+    version:             13
+    shortVersion:        13
+    versionedName:       NoDiss OS
+    shortVersionedName:  NoDiss OS
+    # De aquí sale la carpeta EFI que busca el arranque seguro de Debian: no cambiar.
+    bootloaderEntryName: Debian
+    productUrl:          ""
+    supportUrl:          ""
+    knownIssuesUrl:      ""
+    releaseNotesUrl:     ""
+    donateUrl:           ""
+
+sidebar: widget
+navigation: widget
+
+images:
+    productLogo:         "logo.png"
+    productIcon:         "logo.png"
+    productWelcome:      "welcome.png"
+
+slideshow:               "show.qml"
+slideshowAPI: 2
+
+style:
+   SidebarBackground:    "#15171A"
+   SidebarText:          "#E8EAED"
+   SidebarTextCurrent:   "#3DDC97"
+   SidebarBackgroundCurrent: "#1D2024"
